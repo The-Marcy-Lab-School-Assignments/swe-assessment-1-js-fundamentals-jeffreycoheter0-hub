@@ -31,8 +31,8 @@ const players = [
 ];
 
 const increaseScore = (name) => {
-  for (let i = 0; i <= players.length; i++) {
-    if (players[i].name = name) {
+  for (let i = 0; i < players.length; i++) { // removed '=' in i <= players.length
+    if (players[i].name === name) { // added strict equals
       players[i].score += 1;
     }
   }
@@ -45,6 +45,10 @@ const decreaseScore = (name) => {
     }
   }
 }
+const resetSingleScore = (player) => { // order matters, I moved this function higher up
+  player.score = 0; // need to be more specific, we are trying
+}                   // to look at the score in each players object
+
 
 const resetAllScores = () => {
   for (let i = 0; i < players.length; i++) {
@@ -53,9 +57,10 @@ const resetAllScores = () => {
   }
 }
 
-const resetSingleScore = (player) => {
-  score = 0;
-}
+// const resetSingleScore = (player) => {
+//   score = 0;
+// }
+
 
 const getTopScorer = () => {
   let maxScore = -Infinity;
