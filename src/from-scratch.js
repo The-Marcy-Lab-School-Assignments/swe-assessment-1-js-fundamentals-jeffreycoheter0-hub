@@ -1,4 +1,4 @@
-/*
+p/*
   Write your functions here!
 
   Each function should:
@@ -83,8 +83,12 @@ const letterCaseCounts = (str) => {
 
 const getNamesOfGreedyGnomes = (gnomes) => {
   // Your code here
-  for (const obj of gnomes) {
-    console.log(obj);
+  const greedyNames = [];
+
+  for (let i = 0; i < gnomes.length; i++) {
+    if (gnomes[i].stolenDecorations.length > 1) {
+      greedyNames.push(gnomes[i].name);
+    }
   }
 };
 

@@ -10,19 +10,18 @@ Write your responses directly in this file. Follow markdown formatting guideline
 ### React function error
 ```javascript
 const react = (isReuben) => {
+  let currentStatus;
   if (isReuben) {
-    let currentStatus = 'Everything is just fine';
+    currentStatus = 'Everything is just fine';
   } else {
-    let currentStatus = 'Time to panic.'
+    currentStatus = 'Time to panic.'
   }
   
   console.log(currentStatus);
 }
-
-react(true);
 ```
 
-`currentStatus` runs, but you'll get an undefined error afterwards. Instead of `console.log()`, you would instead need to write `return`. Because you want to `return` the new value, `isReuben` is either `true` or `false`.
+`currentStatus` runs, but the code will throw a `ReferenceError`. `currentStatus` is declared inside the `if` and `else` blocks. Variables declared with `let` and `const` are block scoped, meaning it cannot be referenced outside of the `if` and `else` blocks. Therefore, we will declare `currentStatus` before the `if` and `else` block, letting it be assigned values inside the block.
 
 ## Question 2
 ### Best player object
@@ -94,10 +93,16 @@ console.log(sum(100, 200, 800, 1, 1, 1)); // 1103
 ```
 
 ## Question 5
+Scope refers to when variables can be referenced, and the scope of a variable is determined by where it is declared. 
 
+**Example:**
+You can think of a scope like areas in a stadium. The seats, food vendors, and bathrooms are global scopes available for anyone who bought a ticket. However, the players' locker room is only accessible for only the players and coaches. 
 
 ## Question 6
+A module is a file containing values that can be better organized, reused, and maintained. 
 
+**Benefits:**
+One major benefit of using modules in a program is that they encourage separation of concerns. Meaning each module can contain functionality from one aspect of our program, making the code more organized and easier to use.
 
 ## Question 7
 ### Explain what values will be held by `fruits` and `fruitMinusOne`.
